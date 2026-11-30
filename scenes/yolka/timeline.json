@@ -1,0 +1,86 @@
+{
+ "fps": 24,
+ "frames": 504,
+ "rev_per_s": 1.0,
+ "start": 58,
+ "slow": [
+  214,
+  232,
+  326,
+  344
+ ],
+ "slow_speed": 0.25,
+ "shots": [
+  [
+   1,
+   "hero"
+  ],
+  [
+   100,
+   "worm"
+  ],
+  [
+   198,
+   "crank",
+   1
+  ],
+  [
+   352,
+   "wide"
+  ],
+  [
+   404,
+   "end"
+  ]
+ ],
+ "blend": 18,
+ "cards": {
+  "hook": [
+   6,
+   40
+  ],
+  "sensor": [
+   42,
+   80
+  ],
+  "two": [
+   82,
+   112
+  ],
+  "worm1": [
+   118,
+   156
+  ],
+  "worm2": [
+   158,
+   196
+  ],
+  "crank1": [
+   204,
+   270
+  ],
+  "crank2": [
+   272,
+   346
+  ],
+  "both": [
+   356,
+   404
+  ],
+  "end": [
+   412,
+   999
+  ]
+ },
+ "trace": [
+  214,
+  344
+ ],
+ "cap_style": "pill",
+ "cap_palette": "winter",
+ "title_font": "unbounded",
+ "rings": [
+  40,
+  62
+ ]
+}
