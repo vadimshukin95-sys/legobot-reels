@@ -13,6 +13,10 @@ BG = K.bg_studio().convert('RGBA')
 RED = (236, 72, 58)
 CACHE = {}
 SKIRT_Y = -246.0
+# низ плашки плавно гаснет: на крупном плане основание обрезано краем плашки — без жёсткой линии
+_ph = int(round(TL.PLATE_H * TL.PLATE_S)); _pw = int(round(TL.PLATE_W * TL.PLATE_S))
+_u = np.clip((_ph - 1 - np.arange(_ph)) / 150.0, 0, 1)
+BOTTOM_FADE = np.repeat((_u * _u * (3 - 2 * _u))[:, None], _pw, axis=1)
 ARROW_R = 54.0
 
 
@@ -41,7 +45,7 @@ def sticker_img(text, style):
     if key not in CACHE:
         im = Image.new('RGBA', (1080, 600), (0, 0, 0, 0))
         if style == 'big':
-            K.sticker(im, 540, 300, text, K.font(64, 'black'), K.LIME, K.INK, pad=(42, 24), radius=32, tilt=1)
+            K.sticker(im, 540, 300, text, K.font(52, 'black'), K.LIME, K.INK, pad=(34, 20), radius=30, tilt=1)
         elif style == 'sun':
             K.sticker(im, 540, 300, text, K.font(56, 'black'), K.SUN, K.INK, pad=(36, 20), radius=28, tilt=-1.2)
         elif style == 'sun_r':
@@ -134,24 +138,27 @@ def frame(i, plates):
     img = BG.copy()
     if t < TL.T_CARD + TL.CARD_FADE:
         pl = Image.open(os.path.join(plates, f'f{i + 1:04d}.png')).convert('RGBA')
+        pw, ph = int(round(TL.PLATE_W * TL.PLATE_S)), int(round(TL.PLATE_H * TL.PLATE_S))
         if pl.size != (TL.PLATE_W, TL.PLATE_H):
             pl = pl.resize((TL.PLATE_W, TL.PLATE_H), Image.LANCZOS)
-        img.alpha_composite(K.soften_plate(pl), (0, TL.MY))
+        pl = K.soften_plate(pl).resize((pw, ph), Image.LANCZOS)
+        pl.putalpha(Image.fromarray((np.asarray(pl.split()[-1], float) * BOTTOM_FADE).astype(np.uint8)))
+        img.alpha_composite(pl, (int(round(TL.PLATE_X0)), TL.MY))
         # стрелки направления: ёлка 1 — против мотора, ёлка 2 — по мотору
         aa = fade(t, TL.T_LBL0 + 0.2, TL.T_ARR1, 0.5)
         img.alpha_composite(arc_layer(t, M.X_A, -1, aa))
         img.alpha_composite(arc_layer(t, M.X_B, +1, aa))
         # заголовок
         a, b = title_imgs()
-        paste_scaled(img, a, 540, 70 + a.height / 2, pop(t / 0.35))
-        paste_scaled(img, b, 540, 196 + b.height / 2, pop((t - 0.18) / 0.35))
+        paste_scaled(img, a, 540, 175 + a.height / 2, pop(t / 0.35))
+        paste_scaled(img, b, 540, 296 + b.height / 2, pop((t - 0.18) / 0.35))
         # подписи передач у ёлок
         if TL.T_LBL0 <= t < TL.T_LBL1 + 0.3:
             al = fade(t, TL.T_LBL0, TL.T_LBL1 + 0.3)
             pa = TL.screen([(M.X_A - 10, -150, -60)], t)[0]; pb = TL.screen([(M.X_B + 10, -150, -60)], t)[0]
             sa = pop((t - TL.T_LBL0 - 0.3) / 0.35); sb = pop((t - TL.T_LBL0 - 0.6) / 0.35)
-            paste_scaled(img, sticker_img('ёлка 1:\n24 → 8', 'sun'), min(pa[0], 300), pa[1] + 110, sa, al)
-            paste_scaled(img, sticker_img('ёлка 2:\n24 → 8 → 8', 'sun_r'), max(pb[0], 760), pb[1] + 110, sb, al)
+            paste_scaled(img, sticker_img('ёлка 1:\n24 → 8', 'sun'), min(max(pa[0], 210), 300), min(pa[1] + 100, 1330), sa, al)
+            paste_scaled(img, sticker_img('ёлка 2:\n24 → 8 → 8', 'sun_r'), 740, min(pb[1] + 100, 1330), sb, al)
         # счётчики оборотов над ёлками
         if TL.T_CNT0 <= t < TL.T_CARD + TL.CARD_FADE:
             n = TL.tree_turns(t)
@@ -168,17 +175,17 @@ def frame(i, plates):
                                  pop(0.55 + (t - t_tick) / 0.3 * 0.45) if t - t_tick < 0.3 else 1.0, al)
         # нижние подписи — по одной на такт
         if t < TL.T_LBL0 + 0.3:
-            paste_scaled(img, sticker_img('Один мотор — две ёлки', 'white'), 540, 1760, pop((t - 0.35) / 0.35),
+            paste_scaled(img, sticker_img('Один мотор — две ёлки', 'white'), 540, 1470, pop((t - 0.35) / 0.35),
                          fade(t, 0.0, TL.T_LBL0 + 0.3, 0.01))
         elif TL.T_CNT0 <= t < TL.T_SUM0 + 0.3:
-            paste_scaled(img, sticker_img('Считаем обороты: поровну', 'white'), 540, 1760, pop((t - TL.T_CNT0) / 0.35),
+            paste_scaled(img, sticker_img('Считаем обороты: поровну', 'white'), 540, 1470, pop((t - TL.T_CNT0) / 0.35),
                          fade(t, TL.T_CNT0, TL.T_SUM0 + 0.3))
         if t >= TL.T_SUM0:
             paste_scaled(img, sticker_img('Скорость та же.\nМеняется только направление', 'big'),
-                         540, 1690, pop((t - TL.T_SUM0) / 0.35))
+                         500, 1440, pop((t - TL.T_SUM0) / 0.35))
             al = fade(t, TL.T_SUM0 + 0.5, TL.T_ARR1, 0.4)
             g = TL.screen([(M.X_I, M.GEAR_Y, -12)], t)[0]
-            sx, sy = 830, g[1] + 250
+            sx, sy = 750, g[1] + 200
             pointer(img, (sx - 40, sy - 50), g + np.array([10, 18]), al)
             paste_scaled(img, sticker_img('паразитная\nшестерня', 'white'), sx, sy, pop((t - TL.T_SUM0 - 0.5) / 0.35), al)
     if t >= TL.T_CARD:
