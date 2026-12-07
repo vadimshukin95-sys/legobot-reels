@@ -5,6 +5,9 @@ name: Render Elki — рилс «+1 шестерёнка = другая стор
 # Blender рендерит только модель (прозрачная плашка 1080×1350 с тенью), фон/заголовок/стрелки, счётчики, подписи рисует scenes/elki/overlay.py.
 # Результат кладётся в ветку renders-elki (папки test/ и video/).
 on:
+  push:                                   # запасной запуск полного ролика без кнопки: изменить scenes/elki/render.trigger
+    branches: [main]
+    paths: ['scenes/elki/render.trigger']
   workflow_dispatch:
     inputs:
       mode:
@@ -80,7 +83,7 @@ jobs:
           git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" renders-elki
 
   render:
-    if: ${{ inputs.mode == 'anim' }}
+    if: ${{ inputs.mode == 'anim' || github.event_name == 'push' }}
     name: frames ${{ matrix.chunk }}
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -113,7 +116,7 @@ jobs:
           S=$(( ${{ matrix.chunk }} * PER + 1 ))
           E=$(( S + PER - 1 )); [ "$E" -gt "$FRAME_COUNT" ] && E=$FRAME_COUNT
           echo "frames $S..$E"
-          python "$SCENE/scene.py" anim "$S" "$E" "$WIDTH" "$HEIGHT" "${{ inputs.samples }}" 2>&1 | grep -E "Saved|Traceback| File|Error|MISSING|^parts" || true
+          python "$SCENE/scene.py" anim "$S" "$E" "$WIDTH" "$HEIGHT" "${{ inputs.samples || '14' }}" 2>&1 | grep -E "Saved|Traceback| File|Error|MISSING|^parts" || true
           test "$(ls $SCENE/frames/f*.png | wc -l)" -eq $(( E - S + 1 ))
       - uses: actions/upload-artifact@v4
         with:
