@@ -98,9 +98,10 @@ def plate(frames, c, i):
     return pl.resize((TL.CELL_W, TL.CELL_H), Image.LANCZOS)
 
 
-def frame(i, frames):
+def frame(i, frames, rgba=False):
+    """rgba=True — без фона (для обложек с другой раскладкой)."""
     t = i / TL.FPS
-    img = BG.copy()
+    img = Image.new('RGBA', BG.size, (0, 0, 0, 0)) if rgba else BG.copy()
     if t < TL.T_CARD + TL.CARD_FADE:
         for c in range(1, 9):
             x0, y0 = TL.cell_xy(c)
@@ -120,7 +121,7 @@ def frame(i, frames):
         if u < 1:
             c = c.copy(); c.putalpha(c.split()[-1].point(lambda v: int(v * u)))
         img.alpha_composite(c)
-    return img.convert('RGB')
+    return img if rgba else img.convert('RGB')
 
 
 if __name__ == '__main__':
