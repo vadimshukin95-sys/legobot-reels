@@ -17,6 +17,13 @@ def pop(u):
     return 1 + 0.08 * math.sin(u * math.pi) if u > 0.55 else TL.ease_out(u / 0.55) * 1.04
 
 
+def pulse(u, amp=0.06):
+    """Отскок на месте: всё на экране с первого кадра (обложка не пустая), каждая ячейка по очереди
+    вздувается до 106 % и возвращается — ритм «поп» без пустого начала."""
+    if u <= 0 or u >= 1: return 1.0
+    return 1 + amp * math.sin(math.pi * u) * (1 - 0.3 * u)
+
+
 def paste_scaled(img, src, cx, cy, s, alpha=1.0):
     if s <= 0.01 or alpha <= 0.01: return
     w, h = max(1, int(src.width * s)), max(1, int(src.height * s))
@@ -97,8 +104,7 @@ def frame(i, frames):
     if t < TL.T_CARD + TL.CARD_FADE:
         for c in range(1, 9):
             x0, y0 = TL.cell_xy(c)
-            s = pop((t - TL.POP0 - TL.POP_STEP * (c - 1)) / 0.35)
-            if s <= 0.01: continue
+            s = pulse((t - TL.POP0 - TL.POP_STEP * (c - 1)) / 0.35)
             pl = plate(frames, c, i)
             # мягкая подложка-«карточка» ячейки: светлое пятно, чтобы сетка читалась
             paste_scaled(img, pl, x0 + TL.CELL_W / 2, y0 + TL.CELL_H / 2, s)
@@ -107,8 +113,8 @@ def frame(i, frames):
             ch = chip_img(c)
             paste_scaled(img, ch, x0 + 22 + ch.width / 2, y0 + 4 + ch.height / 2, s)
         a, b = title_imgs()
-        paste_scaled(img, a, 540, TL.TITLE_Y[0] + a.height / 2, pop(t / 0.35))
-        paste_scaled(img, b, 540, TL.TITLE_Y[1] + b.height / 2, pop((t - 0.18) / 0.35))
+        paste_scaled(img, a, 540, TL.TITLE_Y[0] + a.height / 2, pulse((t - 0.02) / 0.35, 0.05))
+        paste_scaled(img, b, 540, TL.TITLE_Y[1] + b.height / 2, pulse((t - 0.2) / 0.35, 0.05))
     if t >= TL.T_CARD:
         c = card_img(); u = min(1, (t - TL.T_CARD) / TL.CARD_FADE)
         if u < 1:
