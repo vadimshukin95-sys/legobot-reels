@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'gears8b', 'tools'))
 import numpy as np
 import pump_model as M, meshcheck as MC, bvhmesh as B
 
-AXLES = ('3705.dat', '3707.dat', '2780.dat', '3749.dat')
+AXLES = ('3705.dat', '3707.dat', '2780.dat', '3749.dat', '32073.dat')
 
 
 def fixed_pair(a, b):
@@ -28,13 +28,10 @@ print('=== 1. Состав набора SPIKE Prime 45678 ===')
 inv_ok = M.check_inventory()
 assert inv_ok, 'Нарушен состав или цвет деталей SPIKE Prime 45678!'
 
-print('=== 2. Проверка геометрии 32005.dat (шатун и штанга) ===')
-V32 = MC.verts('32005.dat')
-print('  32005.dat local bbox min:', np.round(V32.min(0), 2), 'max:', np.round(V32.max(0), 2))
-V60 = MC.verts('60483.dat')
-print('  60483.dat local bbox min:', np.round(V60.min(0), 2), 'max:', np.round(V60.max(0), 2))
-V37 = MC.verts('3749.dat')
-print('  3749.dat  local bbox min:', np.round(V37.min(0), 2), 'max:', np.round(V37.max(0), 2))
+print('=== 2. Проверка геометрии узлов поршня ===')
+for nm in ('32013.dat', '15535.dat', '4032a.dat', '3941.dat'):
+    V = MC.verts(nm)
+    print(f'  {nm:10s} local bbox min:', np.round(V.min(0), 2), 'max:', np.round(V.max(0), 2))
 
 print('=== 3. Проверка пересечений (BVH, 48 фаз оборота) и стола ===')
 below = -1e9
