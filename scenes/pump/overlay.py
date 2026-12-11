@@ -20,6 +20,11 @@ BLUE = (30, 136, 229)
 CACHE = {}
 
 
+# мягкий фейд низа плашки (160 px): тень под стендом никогда не лезет пятном на нижний стикер
+_u = np.clip((TL.PLATE_H - 1 - np.arange(TL.PLATE_H)) / 160.0, 0.0, 1.0)
+BOTTOM_FADE = np.repeat((_u * _u * (3.0 - 2.0 * _u))[:, None], TL.PLATE_W, axis=1)
+
+
 def pop(u):
     if u <= 0:
         return 0.0
@@ -141,8 +146,8 @@ def draw_overlays(img, t, th):
         pts2 = TL.screen(pts3, t)
         n = max(2, int(len(pts2) * min(1.0, (t - TL.T_ZOOM0) / 0.8)))
         _dashed(dc, pts2[:n], RED, w=7, on=2)
-        # дуга направления вращения кривошипа
-        r_arc = M.R_CRANK + 18.0
+        # дуга направления вращения маховика (чуть снаружи шкива 4185a радиуса 30 LDU)
+        r_arc = 38.0
         aa = th + np.radians(np.linspace(15, 115, 24))
         pa = TL.screen(np.c_[M.O2[0] + r_arc * np.cos(aa), M.O2[1] - r_arc * np.sin(aa), np.full_like(aa, Z_OV)], t)
         _curved_arrow(dc, pa, RED, w=9, size=26)
@@ -182,9 +187,9 @@ def draw_overlays(img, t, th):
         bb = np.radians(np.linspace(-26, 26, 24))
         pb = TL.screen(np.c_[M.O4[0] + r_b * np.cos(bb), M.O4[1] + r_b * np.sin(bb), np.full_like(bb, Z_OV)], t)
         _curved_arrow(db, pb, PURPLE, w=9, both=True, size=24)
-        # голубая двусторонняя вертикальная стрелка слева от штанги
-        x_st = -152.0
-        ps = TL.screen([[x_st, -205.0, Z_OV], [x_st, -110.0, Z_OV]], t)
+        # голубая двусторонняя вертикальная стрелка слева — точно по диапазону хода штанги и поршня
+        x_st = -168.0
+        ps = TL.screen([[x_st, -215.0, Z_OV], [x_st, -65.0, Z_OV]], t)
         s6 = np.linspace(ps[0], ps[1], 6)
         _curved_arrow(db, s6, BLUE, w=9, both=True, size=26)
         if al_b < 1:
@@ -233,7 +238,9 @@ def frame(i, plates):
         pl = Image.open(os.path.join(plates, f'f{i + 1:04d}.png')).convert('RGBA')
         if pl.size != (TL.PLATE_W, TL.PLATE_H):
             pl = pl.resize((TL.PLATE_W, TL.PLATE_H), Image.LANCZOS)
-        img.alpha_composite(K.soften_plate(pl), (int(round(TL.PLATE_X0)), TL.MY))
+        pl = K.soften_plate(pl)
+        pl.putalpha(Image.fromarray((np.asarray(pl.split()[-1], float) * BOTTOM_FADE).astype(np.uint8)))
+        img.alpha_composite(pl, (int(round(TL.PLATE_X0)), TL.MY))
         draw_overlays(img, t, th)
         a, b = title_imgs()
         paste_scaled(img, a, 540, 175 + a.height / 2, pop(t / 0.35))
@@ -257,11 +264,11 @@ def compose_map(plate_path, out_path):
     K.outlined(img, (540, 165), 'КАРТА ДВИЖЕНИЯ', K.font(82, 'black'), K.INK, (255, 255, 255), 5)
     K.outlined(img, (540, 265), 'SPIKE Prime 45678 · кривошипно-коромысловый', K.font(38, 'b'), K.INK, K.INK, 0)
     legend = [
-        ('#B2B8BF', 'Рама (неподвижна): стенки 11×19, стойки, корпус мотора, ось'),
-        ('#F28C28', 'Кривошип (360°): ротор, ось 4L, кривошип 1×2, шарнир'),
+        ('#B2B8BF', 'Рама (неподвижна): стенки 11×19, стойки, мотор, устье'),
+        ('#F28C28', 'Кривошип (360°): ротор, ось 4L, маховик 4185, шарнир'),
         ('#2BB673', 'Шатун (плоское движение): чёрная тяга 1×6'),
         ('#8E44AD', 'Балансир (качается ±19,5°): балка 1×11, плечи 3 : 7'),
-        ('#1E88E5', 'Штанга (ход вверх-вниз 4,7 шипа): чёрная тяга 1×6'),
+        ('#1E88E5', 'Штанга + поршень (ход 4,7 шипа): тяга 1×6 + 1×2'),
     ]
     d = ImageDraw.Draw(img)
     f_leg = K.font(30, 'b')

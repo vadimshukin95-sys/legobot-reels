@@ -30,8 +30,8 @@ T_CARD, CARD_FADE = 11.8, 0.45
 
 TITLE = ['МОТОР ПО КРУГУ —', 'КАЧАЕТ ВВЕРХ-ВНИЗ']
 
-CAM_WIDE = dict(lon=-18.0, lat=14.0, dist=705.0, tg=(-8.0, -112.0, 85.0), lens=50.0)
-CAM_CRANK = dict(lon=-13.0, lat=12.0, dist=545.0, tg=(32.0, -116.0, 58.0), lens=50.0)
+CAM_WIDE = dict(lon=-18.0, lat=14.0, dist=730.0, tg=(-4.0, -124.0, 82.0), lens=50.0)
+CAM_CRANK = dict(lon=-13.0, lat=12.0, dist=555.0, tg=(46.0, -132.0, 56.0), lens=50.0)
 CAM_MAIN = CAM_WIDE
 
 
