@@ -1,0 +1,193 @@
+name: Render Klin4 — рилс «Только 1 из 4 не заклинит» (викторина 2×2, WeDo 2.0)
+
+# Запуск: Actions → Render Klin4 → Run workflow (mode=test или anim),
+# либо пушем изменения scenes/klin4/render.trigger (строка "test ..." или "anim ...").
+# Результат кладётся в ветку renders-klin4 (папки test/ и video/).
+on:
+  push:
+    branches: [main]
+    paths: ['scenes/klin4/render.trigger']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test — проверка + карта движения + 5 пробных кадров, anim — весь ролик"
+        type: choice
+        options: [test, anim]
+        default: test
+      test_frames:
+        description: "Кадры ролика для test (с 0, 30 к/с, через запятую)"
+        default: "0,30,135,279,360"
+      samples:
+        description: "Сэмплы Cycles (с шумодавом хватает 12–14)"
+        default: "14"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: klin4
+  cancel-in-progress: true
+
+env:
+  SCENE: scenes/klin4
+  CHUNKS: "4"
+  WIDTH: "960"
+  HEIGHT: "800"
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      mode: ${{ steps.pick.outputs.mode }}
+      test_frames: ${{ steps.pick.outputs.test_frames }}
+      samples: ${{ steps.pick.outputs.samples }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+            echo "test_frames=${{ inputs.test_frames }}" >> "$GITHUB_OUTPUT"
+            echo "samples=${{ inputs.samples }}" >> "$GITHUB_OUTPUT"
+          else
+            TRIG=$(head -n 1 "$SCENE/render.trigger" | awk '{print $1}')
+            if [ "$TRIG" = "anim" ]; then
+              echo "mode=anim" >> "$GITHUB_OUTPUT"
+            else
+              echo "mode=test" >> "$GITHUB_OUTPUT"
+            fi
+            echo "test_frames=0,30,135,279,360" >> "$GITHUB_OUTPUT"
+            echo "samples=14" >> "$GITHUB_OUTPUT"
+          fi
+
+  test:
+    needs: plan
+    if: ${{ needs.plan.outputs.mode == 'test' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LDRAW_DIR: ${{ github.workspace }}/lib/ldraw
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: System libraries for headless Blender + fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 fonts-inter > /dev/null
+      - name: LDraw library (official + unofficial + repo parts)
+        run: |
+          mkdir -p lib && cd lib
+          curl -sSfL -o complete.zip https://library.ldraw.org/library/updates/complete.zip
+          unzip -q complete.zip
+          if curl -sSfL -o unf.zip https://library.ldraw.org/library/unofficial/ldrawunf.zip; then unzip -q -n unf.zip -d ldraw; fi
+          cp -r ../ldraw/* ldraw/
+      - name: Python packages
+        run: pip install -q bpy==5.2.2 pillow numpy
+      - name: Check models + render motion map and test frames
+        run: |
+          python "$SCENE/check_model.py" 2>&1 | tee check_report.txt || true
+          for c in 1 2 3 4; do
+            python "$SCENE/scene.py" $c map 0 "$WIDTH" "$HEIGHT" 16 2>&1 | grep -E "Saved|Traceback|Error:|MISSING|^parts" || true
+            L=$(python -c "import sys; sys.path.insert(0,'$SCENE'); import overlay as O; print(','.join(str(i) for i in [${{ needs.plan.outputs.test_frames }}] if O.needed($c, i)))")
+            [ -n "$L" ] && python "$SCENE/scene.py" $c test "$L" "$WIDTH" "$HEIGHT" "${{ needs.plan.outputs.samples }}" 2>&1 | grep -E "Saved|Traceback|Error:|MISSING|^parts" || true
+          done
+          python "$SCENE/overlay.py" --map "$SCENE/frames" out/motion_map.png
+          python "$SCENE/overlay.py" "$SCENE/frames" out "${{ needs.plan.outputs.test_frames }}"
+      - name: Push renders-klin4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p pub/test && cp out/*.png check_report.txt pub/test/
+          cd pub && git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b renders-klin4 && git add -A && git commit -qm "klin4 test (run $GITHUB_RUN_ID)"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" renders-klin4
+
+  render:
+    needs: plan
+    if: ${{ needs.plan.outputs.mode == 'anim' }}
+    name: cell ${{ matrix.cell }} part ${{ matrix.chunk }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        cell: [1, 2, 3, 4]
+        chunk: [0, 1, 2, 3]
+    env:
+      LDRAW_DIR: ${{ github.workspace }}/lib/ldraw
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: System libraries for headless Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 > /dev/null
+      - name: LDraw library
+        run: |
+          mkdir -p lib && cd lib
+          curl -sSfL -o complete.zip https://library.ldraw.org/library/updates/complete.zip
+          unzip -q complete.zip
+          if curl -sSfL -o unf.zip https://library.ldraw.org/library/unofficial/ldrawunf.zip; then unzip -q -n unf.zip -d ldraw; fi
+          cp -r ../ldraw/* ldraw/
+      - name: Python packages
+        run: pip install -q bpy==5.2.2 pillow numpy
+      - name: Render needed frames
+        run: |
+          L=$(python -c "
+          import sys; sys.path.insert(0, '$SCENE'); import overlay as O, timeline as TL
+          F = [i for i in range(TL.FRAMES) if O.needed(${{ matrix.cell }}, i)]
+          n = $CHUNKS; k = ${{ matrix.chunk }}; per = (len(F) + n - 1) // n
+          print(','.join(map(str, F[k * per:(k + 1) * per])))")
+          echo "cell ${{ matrix.cell }}: $(echo $L | tr ',' '\n' | wc -l) кадров"
+          python "$SCENE/scene.py" ${{ matrix.cell }} test "$L" "$WIDTH" "$HEIGHT" "${{ needs.plan.outputs.samples }}" 2>&1 | grep -E "Traceback|Error:|MISSING" || true
+          test "$(ls $SCENE/frames/c${{ matrix.cell }}/f*.png | wc -l)" -eq "$(echo $L | tr ',' '\n' | wc -l)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: klin4-c${{ matrix.cell }}-${{ matrix.chunk }}
+          path: ${{ env.SCENE }}/frames/c${{ matrix.cell }}/f*.png
+          retention-days: 2
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: klin4-*
+          path: dl
+      - name: Compose, sound and encode
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter > /dev/null
+          pip install -q pillow numpy
+          for d in dl/klin4-c*; do c=$(basename "$d" | sed -E 's/klin4-c([0-9])-.*/\1/'); mkdir -p plates/c$c; mv "$d"/f*.png plates/c$c/; done
+          python -c "
+          import sys, os; sys.path.insert(0, '$SCENE'); import overlay as O, timeline as TL
+          miss = [(c, i) for c in range(1, 5) for i in range(TL.FRAMES) if O.needed(c, i) and not os.path.exists(f'plates/c{c}/f{i + 1:04d}.png')]
+          print('нет плашек:', len(miss), miss[:10]); sys.exit(1 if miss else 0)"
+          python "$SCENE/overlay.py" plates o
+          python "$SCENE/audio.py" sound.wav
+          mkdir -p pub/video
+          (git fetch -q --depth 1 origin renders-klin4 && git archive FETCH_HEAD test | tar -x -C pub) || echo "нет test/ в renders-klin4"
+          ffmpeg -loglevel error -framerate 30 -i o/o%04d.png -i sound.wav \
+            -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -profile:v high -level 4.1 -movflags +faststart -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
+            -c:a aac -b:a 192k -shortest pub/video/tolko_1_ne_zaklinit_reel.mp4
+          cp cover.jpg pub/video/tolko_1_ne_zaklinit_cover.jpg
+          ls -la pub/video
+      - name: Push renders-klin4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd pub && git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b renders-klin4 && git add -A && git commit -qm "klin4 anim (run $GITHUB_RUN_ID)"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" renders-klin4
