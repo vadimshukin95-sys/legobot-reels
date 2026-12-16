@@ -1,0 +1,91 @@
+name: Render EV3 Wave - 12 балок, одна волна
+on:
+  push:
+    branches: [render/ev3-wave]
+    paths: ['scenes/ev3wave/render.trigger']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ev3-wave-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SCENE: scenes/ev3wave
+  OPENBLAS_NUM_THREADS: "1"
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender Cycles
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 > /dev/null
+          python -m pip install -q bpy==5.2.2 numpy
+          python "$SCENE/check.py"
+      - name: Render plates
+        run: |
+          start=$((25 * ${{ matrix.chunk }} + 1))
+          end=$((start + 24))
+          if ((end > 496)); then end=496; fi
+          echo "Plates $start to $end"
+          python -u "$SCENE/scene.py" "$start" "$end" 2>&1 | grep -E 'Saved|Traceback| File |Error|Exception|Warning|MISSING'
+          test "$(ls "$SCENE"/frames/f*.png | wc -l)" -eq "$((end-start+1))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ev3wave-part-${{ matrix.chunk }}
+          path: scenes/ev3wave/frames/f*.png
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ev3wave-part-*
+          merge-multiple: true
+          path: plates
+      - name: Compose, score and encode
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter > /dev/null
+          python -m pip install -q numpy pillow
+          test "$(ls plates/f*.png | wc -l)" -eq 496
+          python "$SCENE/overlay.py" plates out
+          python "$SCENE/audio.py" sound.wav
+          mkdir video
+          cp out/EV3_Wave_Cycles.jpg video/
+          opts=(-c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p -profile:v high -level 4.1 -movflags +faststart -vf scale=out_color_matrix=bt709 -colorspace bt709 -color_primaries bt709 -color_trc bt709)
+          ffmpeg -loglevel error -framerate 30 -i out/o%04d.png -i sound.wav "${opts[@]}" -c:a aac -b:a 192k video/EV3_Wave_Cycles.mp4
+          ffmpeg -loglevel error -framerate 30 -i out/c%04d.jpg "${opts[@]}" video/EV3_Wave_Clean.mp4
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 video/EV3_Wave_Cycles.mp4)" = 570
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 video/EV3_Wave_Clean.mp4)" = 496
+          ffmpeg -v error -xerror -i video/EV3_Wave_Cycles.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LEGObot-EV3-Wave-Cycles
+          path: video/
+          retention-days: 30
+          if-no-files-found: error
