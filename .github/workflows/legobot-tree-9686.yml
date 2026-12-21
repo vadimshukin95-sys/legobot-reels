@@ -1,0 +1,95 @@
+name: LEGObot 9686 | Christmas tree | Cycles
+on:
+  push:
+    branches: ['reel/tree-9686-cycles-20261221']
+    paths: ['scenes/tree-9686/render.trigger']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SCENE: scenes/tree-9686
+
+jobs:
+  render:
+    name: Cycles ${{ matrix.tile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      max-parallel: 18
+      matrix:
+        tile: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scenes/tree-9686
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Blender Python and runtime libraries
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 > /dev/null
+          python -m pip install --retries 4 -q bpy==5.2.2
+      - name: Build and render 22 poses in Cycles
+        run: |
+          python "$SCENE/build.py"
+          python "$SCENE/shoot.py" --shards 18 --shard ${{ matrix.tile }} --samples 12 --width 1080 --out frames
+          test "$(ls frames/*.png | wc -l)" = 22
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tree-${{ matrix.tile }}
+          path: frames/*.png
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+  assemble:
+    name: Assemble 408 frames
+    runs-on: ubuntu-24.04
+    needs: render
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scenes/tree-9686
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tree-*
+          merge-multiple: true
+          path: frames
+      - name: Check and encode the clean plate
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          test "$(ls frames/*.png | wc -l)" = 396
+          for i in {289..300}; do cp frames/0288.png "frames/0$i.png"; done
+          mkdir result
+          ffmpeg -hide_banner -loglevel error -framerate 24 -start_number 0 -i frames/%04d.png -an \
+            -vf 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv444p' \
+            -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:v libx264 -preset slow -crf 13 \
+            -g 48 -force_key_frames '0,3.5,5,8,12.5,14' -movflags +faststart result/tree-9686.mp4
+          test "$(ffprobe -v error -select_streams v -show_entries stream=nb_frames -of csv=p=0 result/tree-9686.mp4)" = 408
+          cp "$SCENE/CREDITS.txt" result/
+          cd result
+          sha256sum tree-9686.mp4 | tee SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LEGObot-9686-Cycles
+          path: result
+          retention-days: 3
+          compression-level: 0
+      - name: Store the render on a separate new branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cd result
+          tree=$(for f in CREDITS.txt SHA256SUMS tree-9686.mp4; do printf '100644 blob %s\t%s\n' "$(git hash-object -w "$f")" "$f"; done | git mktree)
+          output=$(git commit-tree "$tree" -m "LEGObot 9686 | Cycles 1080x1920 | run $GITHUB_RUN_ID")
+          git push origin "$output:refs/heads/renders-tree-9686-$GITHUB_RUN_ID"

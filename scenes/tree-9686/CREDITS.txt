@@ -1,0 +1,201 @@
+LDraw Parts Library | https://www.ldraw.org/
+Converted to triangle meshes, refined circular profiles and beveled edges for lighting.
+https://creativecommons.org/licenses/by/2.0/
+https://creativecommons.org/licenses/by/4.0/
+
+1-16chrd.dat | Author: Philippe Hurbain [Philo] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+1-16cyli.dat | Author: Marc Klein [marckl] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+1-16edge.dat | Author: Marc Klein [marckl] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+1-16ndis.dat | Author: Niels Karsdorp [nielsk] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+1-4chrd.dat | Author: Max Martin Richter [MMR1988] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+1-4cyli.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+1-4cylo.dat | Author: Max Martin Richter [MMR1988] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+1-4disc.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+1-4edge.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+1-4ndis.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+1-4ring3.dat | Author: Willy Tschager [Holly-Wood] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+1-4ring4.dat | Author: Willy Tschager [Holly-Wood] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+1-4ring5.dat | Author: Franklin W. Cain [fwcain] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+1-8chrd.dat | Author: Orion Pobursky [OrionP] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+1-8cyli.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+1-8edge.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+1-8ndis.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+1-8ring3.dat | Author: Paul Easter [pneaster] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+2-4cylc.dat | Author: Alex Taylor [anathema] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+2-4cyli.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+2-4disc.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+2-4edge.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+2-4ndis.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+2-4ring3.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+2-4ring8.dat | Author: John Riley [jriley] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+2431.dat | Author: Santeri Piippo [arezey] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+2780.dat | Author: Guy Vivan [guyvivan] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3-16cyli.dat | Author: Mark Kennedy [mkennedy] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+3-16edge.dat | Author: Donald Sutter [technog] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+3-16ndis.dat | Author: Magnus Forsberg [MagFors] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+3-4cyli.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3-4disc.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3-4edge.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3-4ndis.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3-8cyli.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+3-8edge.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+3-8ring3.dat | Author: Niels Karsdorp [nielsk] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3-8ring4.dat | Author: Guy Vivan [guyvivan] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3023.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3040b.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+32001.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+32039.dat | Author: Guy Vivan [guyvivan] | !LICENSE Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt
+32054.dat | Author: Guy Vivan [guyvivan] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+32062.dat | Author: Steve Bliss [sbliss] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+32064b.dat | Author: Andy Westrate [westrate] | !LICENSE Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt
+32123a.dat | Author: Steve Bliss [sbliss] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+32269.dat | Author: Marc Klein [marckl] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3648b.dat | Author: Remco Braak [remco1974] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3649.dat | Author: Adriano Aicardi | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3700.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3701.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3707.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3708.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3709b.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3713.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+3738.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3749.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3894.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3895.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+3941.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+4-4con7.dat | Author: Niels Karsdorp [nielsk] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+4-4con8.dat | Author: Steve Bliss [sbliss] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+4-4cylc.dat | Author: Alex Taylor [anathema] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+4-4cyli.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+4-4cylo.dat | Author: Mark Kennedy [mkennedy] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+4-4disc.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+4-4edge.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+4-4ering.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+4-4ndis.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+4-4rin12.dat | Author: John Riley [jriley] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+4-4ring1.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+4-4ring2.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+4-4ring3.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+4-4ring8.dat | Author: Steffen [Steffen] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+4185.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+4519.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+47157.dat | Author: Guy Vivan [guyvivan] | !LICENSE Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt
+4716.dat | Author: Remco Braak | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+48/1-16cyli.dat | Author: Willy Tschager [Holly-Wood] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+48/1-16edge.dat | Author: Willy Tschager [Holly-Wood] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+48/1-4cyli.dat | Author: Magnus Forsberg [MagFors] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+48/1-4cyls.dat | Author: Franklin W. Cain [fwcain] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+48/1-4edge.dat | Author: Magnus Forsberg [MagFors] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+48/1-4ring9.dat | Author: Paul Easter [pneaster] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+48/1-6cyli.dat | Author: Mark Kennedy [mkennedy] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+48/1-6edge.dat | Author: Mark Kennedy [mkennedy] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+48/2-4cyli.dat | Author: Willy Tschager [Holly-Wood] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+48/2-4cylo.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+48/2-4edge.dat | Author: Paul Easter [pneaster] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+48/2-4ndis.dat | Author: Guy Vivan [guyvivan] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+48/4-4con5.dat | Author: Willy Tschager [Holly-Wood] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+48/4-4cyli.dat | Author: Paul Easter [pneaster] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+48/4-4disc.dat | Author: Willy Tschager [Holly-Wood] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+48/4-4edge.dat | Author: Paul Easter [pneaster] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+48/4-4ndis.dat | Author: Franklin W. Cain [fwcain] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+48/4-4rin12.dat | Author: Mark Kennedy [mkennedy] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+48/4-4ring2.dat | Author: Niels Bugge [SirBugge] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+48/4-4ring3.dat | Author: Mark Kennedy [mkennedy] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+48/4-4ring9.dat | Author: Paul Easter [pneaster] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+5-8cyli.dat | Author: Mark Kennedy [mkennedy] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+5-8edge.dat | Author: Mark Kennedy [mkennedy] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+58119.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+58120.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+58124.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+58124c01.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+58125a.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+59142.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+59143.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+59443.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+6143.dat | Author: Steve Bliss [sbliss] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+6589.dat | Author: Jeroen Ottens | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+918.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+919.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+920.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+axl2ho10.dat | Author: Michael Heidemann [mikeheide] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+axl2hol2.dat | Author: Guy Vivan [guyvivan] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+axl2hol8.dat | Author: Michael Heidemann [mikeheide] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+axl2hol9.dat | Author: Michael Heidemann [mikeheide] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+axl2hole.dat | Author: Steve Bliss [sbliss] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+axl3hole.dat | Author: J.C. Tchang [tchang] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+axl5end.dat | Author: Magnus Forsberg [MagFors] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+axl5ho10.dat | Author: Magnus Forsberg [MagFors] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+axl5hol8.dat | Author: Magnus Forsberg [MagFors] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+axl5hol9.dat | Author: Magnus Forsberg [MagFors] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+axle.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+axleend.dat | Author: Steve Bliss [sbliss] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+axlehol2.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+axlehol3.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+axlehol5.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+axlehol6.dat | Author: Steve Bliss [sbliss] | !LICENSE Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt
+axlehol8.dat | Author: Steve Bliss [sbliss] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+axlehol9.dat | Author: Steve Bliss [sbliss] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+axlehole.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+box2-11.dat | Author: Steffen [Steffen] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+box2-5.dat | Author: Steffen [Steffen] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+box2-7.dat | Author: Willy Tschager [Holly-Wood] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+box2-9p.dat | Author: Willy Tschager [Holly-Wood] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+box3-3.dat | Author: Mark Kennedy [mkennedy] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+box3u2p.dat | Author: Niels Karsdorp [nielsk] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+box3u4a.dat | Author: Niels Karsdorp [nielsk] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+box3u4p.dat | Author: Willy Tschager [Holly-Wood] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+box3u8p.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+box4-1.dat | Author: Tore Eriksson [Tore_Eriksson] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+box4-4a.dat | Author: Willy Tschager [Holly-Wood] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+box4.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+box4o8a.dat | Author: Steffen [Steffen] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+box5-4a.dat | Author: Guy Vivan [guyvivan] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+box5.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+bush.dat | Author: Guy Vivan [guyvivan] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+bush0.dat | Author: Guy Vivan [guyvivan] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+bush1.dat | Author: Mark Kennedy [mkennedy] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+confric5.dat | Author: Donald Sutter [technog] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+confric6.dat | Author: Donald Sutter [technog] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+confric9.dat | Author: Donald Sutter [technog] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+connect8.dat | Author: Owen Burgoyne [C3POwen] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+cylj4x8.dat | Author: Guy Vivan [guyvivan] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+empty.dat | Author: Steffen [Steffen] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+npeghol2.dat | Author: Orion Pobursky [OrionP] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+peghole.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+peghole4.dat | Author: Guy Vivan [guyvivan] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+rect.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+rect1.dat | Author: Chris Dee [cwdee] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+rect2a.dat | Author: Chris Dee [cwdee] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+rect2p.dat | Author: Donald Sutter [technog] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+rect3.dat | Author: Mark Kennedy [mkennedy] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+ring2.dat | Author: [PTadmin] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+s/2431s01.dat | Author: Santeri Piippo [arezey] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+s/3040s01.dat | Author: Orion Pobursky [OrionP] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+s/32039s01.dat | Author: Philippe Hurbain [Philo] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+s/32064s01.dat | Author: Magnus Forsberg [MagFors] | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+s/3648s01.dat | Author: Lance Hopenwasser [cavehop] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+s/3648s02.dat | Author: Lance Hopenwasser [cavehop] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+s/3648s03.dat | Author: Donald Sutter [technog] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+s/3649s01.dat | Author: Donald Sutter [technog] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+s/3649s02.dat | Author: Donald Sutter [technog] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+s/3941s01.dat | Author: Gerald Lasser [GeraldLasser] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+s/4716s01.dat | Author: Remco Braak | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+s/58124s01.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+s/58124s03.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+s/918s01.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+s/919s01.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+s/919s02.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+s/919s03.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+s/919s04.dat | Author: Philippe Hurbain [Philo] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+stud.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+stud10.dat | Author: Orion Pobursky [OrionP] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+stud2.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+stud3.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+stud3a.dat | Author: James Jessiman | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+stud4a.dat | Author: James Jessiman | !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt
+stug10-2x2.dat | Author: Magnus Forsberg [MagFors] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+stug2-1x2.dat | Author: Steffen [Steffen] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+t04i2500.dat | Author: Paul Easter [pneaster] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+tooth24.dat | Author: Lance Hopenwasser [cavehop] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+tooth40.dat | Author: Donald Sutter [technog] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+toothb12.dat | Author: Mark Kennedy [mkennedy] | !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
